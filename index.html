@@ -3,10 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#fcfbf8" />
+    <meta name="theme-color" content="#101114" />
     <meta name="description" content="Priyanka Gupta is a Python backend and AI engineer in Noida, India. Explore her work on Django microservices, conversational AI, and benchmarks for AI agents." />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preload" as="image" href="/images/desktop.webp" />
+    <script>
+      try {
+        if (localStorage.getItem('portfolio-theme') === 'light') {
+          document.documentElement.dataset.theme = 'light'
+          document.querySelector('meta[name="theme-color"]').content = '#fbfaf7'
+        }
+      } catch {}
+    </script>
     <title>Priyanka Gupta | Python Backend &amp; AI Engineer</title>
   </head>
   <body>

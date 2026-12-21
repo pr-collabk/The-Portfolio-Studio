@@ -1,15 +1,19 @@
 import { useEffect, useRef, useState } from 'react'
-import { Check, CodeXml, Copy, Download, GraduationCap, LayoutGrid, Mail, MapPin, Menu, Plus, X } from 'lucide-react'
+import {
+  BrainCircuit, Check, CodeXml, Copy, Database, Download, GraduationCap, Layers,
+  Mail, MapPin, Menu, Moon, Plus, Server, Sun, Terminal, X,
+} from 'lucide-react'
 import { siDjango, siDocker, siGit, siOpenai, siPostgresql, siPython, siReact } from 'simple-icons'
 import { contact, education, experience, projects, skills } from './profile'
 import Projects from './Projects'
+import PortfolioTerminal from './Terminal'
 
 const sections = ['About', 'Projects', 'Experience', 'Skills', 'Contact']
 
 function Brand() {
   return (
     <a href="#about" aria-label="Priyanka Gupta, back to top" className="wordmark">
-      PG<span>.</span>
+      <span>&lt;</span>PG<span>/&gt;</span>
     </a>
   )
 }
@@ -22,6 +26,24 @@ function LinkedIn() {
       </svg>
       LinkedIn
     </a>
+  )
+}
+
+function ThemeSwitch() {
+  const [light, setLight] = useState(document.documentElement.dataset.theme === 'light')
+  const label = light ? 'Switch to dark theme' : 'Switch to light theme'
+  function toggle() {
+    const theme = light ? 'dark' : 'light'
+    document.documentElement.dataset.theme = theme
+    document.querySelector('meta[name="theme-color"]').content = light ? '#101114' : '#fbfaf7'
+    try { localStorage.setItem('portfolio-theme', theme) } catch { /* Session only */ }
+    setLight(!light)
+  }
+
+  return (
+    <button className="icon-button theme" type="button" onClick={toggle} aria-label={label} title={label}>
+      {light ? <Moon size={21} /> : <Sun size={22} />}
+    </button>
   )
 }
 
@@ -70,11 +92,14 @@ function Header() {
       onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false) }}>
       <div className="wrap masthead">
         <Brand />
-        <a className="button resume" href={contact.resume} download><Download size={17} />Resume</a>
-        <button type="button" ref={menu} className="menu" aria-controls="navigation" aria-expanded={open}
-          aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
-          {open ? <X /> : <Menu />}
-        </button>
+        <div className="header-actions">
+          <ThemeSwitch />
+          <a className="button resume" href={contact.resume} download><Download size={17} />Resume</a>
+          <button type="button" ref={menu} className="icon-button menu" aria-controls="navigation" aria-expanded={open}
+            aria-label={open ? 'Close menu' : 'Open menu'} onClick={() => setOpen(!open)}>
+            {open ? <X /> : <Menu />}
+          </button>
+        </div>
         <nav id="navigation" aria-label="Main" className={open ? 'expanded' : ''}>
           {sections.map(name =>
             <a key={name} href={'#' + name.toLowerCase()} aria-current={active === name ? 'location' : undefined}>
@@ -88,12 +113,12 @@ function Header() {
 }
 
 const technologies = [
-  [siPython, '#3979a7'],
-  [siDjango, '#0a5139'],
-  [siPostgresql, '#346994'],
+  [siPython, '#4695d0'],
+  [siDjango, 'var(--django)'],
+  [siPostgresql, 'var(--postgres)'],
   [siReact, '#16b9df'],
-  [siDocker, '#1676ed'],
-  [siOpenai, '#171918'],
+  [siDocker, '#258bef'],
+  [siOpenai, 'var(--ink)'],
   [siGit, '#ef5031'],
 ]
 
@@ -117,17 +142,21 @@ function TechnologyStrip() {
   )
 }
 
-function About() {
+const terminalKey = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K'
+
+function About({ openTerminal }) {
   return (
     <section id="about" aria-labelledby="name">
       <div className="wrap intro">
         <div className="intro-copy">
-          <p className="greeting"><span aria-hidden="true">👋</span> Hi, I’m</p>
+          <p className="greeting"><Terminal aria-hidden="true" size={23} strokeWidth={2.5} /> Hello, I’m</p>
           <h1 id="name">Priyanka Gupta<span>.</span></h1>
           <p className="role">Python Backend &amp; AI Engineer</p>
-          <p className="summary">I build backend systems, AI-powered chatbots, and tools that test how well AI agents solve real-world problems.</p>
+          <p className="summary">
+            I built a Django backend for about <strong>20 microservices</strong> and a RAG chatbot for <strong>six messaging channels</strong>. I also write Python tools to test AI agents.
+          </p>
           <div className="actions">
-            <a className="button primary" href="#projects"><LayoutGrid size={18} />View projects</a>
+            <a className="button primary" href="#projects"><Layers size={19} />View projects</a>
             <a className="button secondary" href="#contact"><Mail size={19} />Get in touch</a>
           </div>
           <div className="meta">
@@ -135,10 +164,12 @@ function About() {
             <LinkedIn />
           </div>
         </div>
-        <div className="desktop-art">
+        <button type="button" className="desktop-art" onClick={openTerminal}
+          aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="Open portfolio terminal">
           <img src="/images/desktop.webp" width="1402" height="1122" fetchPriority="high"
             alt="A smiling orange retro computer next to a plant and a coffee mug." />
-        </div>
+          <span className="terminal-launch"><Terminal size={17} />Open terminal<kbd>{terminalKey}</kbd></span>
+        </button>
       </div>
       <TechnologyStrip />
     </section>
@@ -151,8 +182,8 @@ function Experience() {
       <div className="wrap split">
         <h2 id="career-title">Experience<span>.</span></h2>
         <div className="jobs">
-          {experience.map(job => (
-            <details key={job.company} name="employment">
+          {experience.map((job, index) => (
+            <details key={job.company} name="employment" open={index === 0}>
               <summary>
                 <span className="monogram" aria-hidden="true">{job.short}</span>
                 <span className="job-heading">
@@ -174,6 +205,8 @@ function Experience() {
   )
 }
 
+const skillIcons = [Server, BrainCircuit, Database, CodeXml]
+
 function Skills() {
   return (
     <section id="skills" className="section" aria-labelledby="skills-title">
@@ -181,12 +214,15 @@ function Skills() {
         <div className="split">
           <h2 id="skills-title">Skills<span>.</span></h2>
           <div className="skill-grid">
-            {skills.map(group =>
-              <div key={group.name}>
-                <h3>{group.name}</h3>
-                <ul className="tags">{group.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
-              </div>,
-            )}
+            {skills.map((group, index) => {
+              const Icon = skillIcons[index]
+              return (
+                <div key={group.name}>
+                  <h3><Icon size={21} />{group.name}</h3>
+                  <ul className="tags">{group.tools.map(tool => <li key={tool}>{tool}</li>)}</ul>
+                </div>
+              )
+            })}
           </div>
         </div>
         <div className="split education">
@@ -259,17 +295,30 @@ function Contact() {
 }
 
 export default function App() {
+  const [terminalOpen, setTerminalOpen] = useState(false)
+  useEffect(() => {
+    function toggleTerminal(event) {
+      if (!(event.ctrlKey || event.metaKey) || event.key.toLowerCase() !== 'k') return
+      if (!terminalOpen && document.querySelector('dialog[open]')) return
+      event.preventDefault()
+      if (!event.repeat) setTerminalOpen(!terminalOpen)
+    }
+    window.addEventListener('keydown', toggleTerminal)
+    return () => window.removeEventListener('keydown', toggleTerminal)
+  }, [terminalOpen])
+
   return (
     <>
       <a className="skip" href="#main">Skip to content</a>
       <Header />
       <main id="main">
-        <About />
+        <About openTerminal={() => setTerminalOpen(true)} />
         <Projects projects={projects} />
         <Experience />
         <Skills />
       </main>
       <Contact />
+      {terminalOpen && <PortfolioTerminal onClose={() => setTerminalOpen(false)} />}
     </>
   )
 }

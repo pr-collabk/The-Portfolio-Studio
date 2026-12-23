@@ -4,7 +4,7 @@ A single-page React portfolio built with Vite. All illustration, font, and PDF a
 
 ## Exploring the site
 
-- Select the orange computer or press Ctrl+K (⌘K on Mac) to open the portfolio terminal. Try `projects`, `experience`, `skills`, or `help`. Commands only display local portfolio data. The terminal cannot execute shell commands.
+- Select the indigo computer or press Ctrl+K (⌘K on Mac) to open the portfolio terminal. Try `projects`, `experience`, `skills`, or `help`. Commands only display local portfolio data. The terminal cannot execute shell commands.
 - Open **BOL7 AI Chatbot** and select **RAG walkthrough** to compare three example questions, retrieved passages, and replies. The examples are illustrative and run entirely in the browser.
 - The sun and moon button switches themes. The browser saves your selection locally when storage is available.
 

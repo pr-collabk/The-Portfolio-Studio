@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import {
-  BrainCircuit, Check, CodeXml, Copy, Database, Download, GraduationCap, Layers,
+  ArrowUp, ArrowUpRight, BrainCircuit, Check, CodeXml, Copy, Database, Download, GraduationCap, Layers,
   Mail, MapPin, Menu, Moon, Plus, Server, Sun, Terminal, X,
 } from 'lucide-react'
 import { siDjango, siDocker, siGit, siOpenai, siPostgresql, siPython, siReact } from 'simple-icons'
@@ -10,20 +10,27 @@ import PortfolioTerminal from './Terminal'
 
 const sections = ['About', 'Projects', 'Experience', 'Skills', 'Contact']
 
-function Brand() {
+function Brand({ compact = false }) {
   return (
     <a href="#about" aria-label="Priyanka Gupta, back to top" className="wordmark">
-      <span>&lt;</span>PG<span>/&gt;</span>
+      <span className="mark" aria-hidden="true">PG</span>
+      {!compact && <span className="wordmark-name" aria-hidden="true">Priyanka Gupta<span>.</span></span>}
     </a>
+  )
+}
+
+function LinkedInIcon({ size = 18 }) {
+  return (
+    <svg viewBox="0 0 24 24" width={size} height={size} aria-hidden="true" fill="currentColor">
+      <path fillRule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM5 9h3v10H5V9Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9h3v1.4c.7-1.1 1.8-1.7 3.2-1.7 3 0 3.8 1.9 3.8 4.7V19h-3v-5c0-1.5-.3-2.6-1.8-2.6-1.6 0-2.2 1.1-2.2 2.6v5h-3V9Z" />
+    </svg>
   )
 }
 
 function LinkedIn() {
   return (
     <a className="linkedin" href={contact.linkedIn} target="_blank" rel="noreferrer">
-      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="currentColor">
-        <path fillRule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM5 9h3v10H5V9Zm1.5-5a1.8 1.8 0 1 0 0 3.6 1.8 1.8 0 0 0 0-3.6ZM10 9h3v1.4c.7-1.1 1.8-1.7 3.2-1.7 3 0 3.8 1.9 3.8 4.7V19h-3v-5c0-1.5-.3-2.6-1.8-2.6-1.6 0-2.2 1.1-2.2 2.6v5h-3V9Z" />
-      </svg>
+      <LinkedInIcon />
       LinkedIn
     </a>
   )
@@ -149,7 +156,7 @@ function About({ openTerminal }) {
     <section id="about" aria-labelledby="name">
       <div className="wrap intro">
         <div className="intro-copy">
-          <p className="greeting"><Terminal aria-hidden="true" size={23} strokeWidth={2.5} /> Hello, I’m</p>
+          <p className="greeting">Hello, I’m</p>
           <h1 id="name">Priyanka Gupta<span>.</span></h1>
           <p className="role">Python Backend &amp; AI Engineer</p>
           <p className="summary">
@@ -167,7 +174,7 @@ function About({ openTerminal }) {
         <button type="button" className="desktop-art" onClick={openTerminal}
           aria-haspopup="dialog" aria-keyshortcuts="Control+k Meta+k" aria-label="Open portfolio terminal">
           <img src="/images/desktop.webp" width="1402" height="1122" fetchPriority="high"
-            alt="A smiling orange retro computer next to a plant and a coffee mug." />
+            alt="A smiling indigo retro computer next to a plant and a coffee mug." />
           <span className="terminal-launch"><Terminal size={17} />Open terminal<kbd>{terminalKey}</kbd></span>
         </button>
       </div>
@@ -242,6 +249,8 @@ function Skills() {
   )
 }
 
+const [emailUser, emailDomain] = contact.email.split('@')
+
 function Contact() {
   const [status, setStatus] = useState('')
   const emailLink = useRef(null)
@@ -269,25 +278,41 @@ function Contact() {
       <div className="wrap">
         <div className="contact-content">
           <div>
+            <p className="contact-eyebrow"><Terminal aria-hidden="true" size={19} strokeWidth={2.5} /> Let’s talk</p>
             <h2>Get in touch<span>.</span></h2>
             <p>Have a project or role in mind? I’d love to hear about it.</p>
           </div>
-          <div className="contact-links">
-            <div className="email">
-              <Mail size={22} />
-              <a ref={emailLink} href={'mailto:' + contact.email}>{contact.email}</a>
-              <button type="button" aria-label="Copy email address" title="Copy email address" onClick={copyEmail}>
+          <ul className="contact-cards">
+            <li className="contact-card">
+              <span className="contact-icon"><Mail size={20} /></span>
+              <span className="contact-text">
+                <small>Email</small>
+                <a ref={emailLink} href={'mailto:' + contact.email}>{emailUser}@<wbr />{emailDomain}</a>
+              </span>
+              <button type="button" className="copy-button" aria-label="Copy email address" title="Copy email address" onClick={copyEmail}>
                 {status === 'Copied' ? <Check size={18} /> : <Copy size={18} />}
               </button>
-              <span role="status">{status}</span>
-            </div>
-            <LinkedIn />
-          </div>
+              <span className="copy-status" role="status">{status}</span>
+            </li>
+            <li>
+              <a className="contact-card" href={contact.linkedIn} target="_blank" rel="noreferrer">
+                <span className="contact-icon"><LinkedInIcon size={19} /></span>
+                <span className="contact-text"><small>LinkedIn</small>Connect with me</span>
+                <ArrowUpRight className="contact-arrow" aria-hidden="true" size={20} />
+              </a>
+            </li>
+            <li className="contact-card">
+              <span className="contact-icon"><MapPin size={20} /></span>
+              <span className="contact-text"><small>Based in</small>{contact.location}</span>
+            </li>
+          </ul>
         </div>
         <div className="credits">
-          <Brand />
+          <Brand compact />
           <span>© {new Date().getFullYear()} Priyanka Gupta</span>
-          <span><CodeXml size={18} /> Built with React</span>
+          <a className="to-top" href="#about" aria-label="Back to top">
+            <span>Back to top</span><ArrowUp aria-hidden="true" size={16} />
+          </a>
         </div>
       </div>
     </footer>
